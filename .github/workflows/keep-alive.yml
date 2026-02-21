@@ -1,0 +1,27 @@
+name: Keep HF Space Alive
+
+on:
+  schedule:
+    - cron: '0 */2 * * *'   # 每2小时运行一次
+  workflow_dispatch:        # 支持手动测试
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install agent-browser
+        run: npm install -g @0xkoji/agent-browser
+
+      - name: Access Space and take screenshot
+        env:
+          SPACE_URL: https://wilsun001-csybot.hf.space   # ← 这里改成你的 Space 地址
+        run: |
+          agent-browser --url $SPACE_URL --screenshot screenshot.png --wait 10000
